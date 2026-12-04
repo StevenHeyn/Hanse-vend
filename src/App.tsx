@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Coffee, CreditCard, MapPin, Menu, PackageCheck, Truck, Wrench, X } from 'lucide-react';
 import Inquiry from './Inquiry';
+import FlyIntro from './FlyIntro';
 
 const products = [
   { name: 'Snackautomaten', text: 'Süße und herzhafte Snacks für die kurze Pause.', image: 'snack', path: '/snackautomaten/' },
@@ -58,11 +59,21 @@ function App() {
     // Vite renders the form and section anchors after the initial HTML loads.
     if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }, []);
+  useEffect(() => {
+    // Abschnitte blenden beim Erreichen sanft ein. Ohne JS oder bei reduzierter Bewegung bleibt alles sichtbar.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.documentElement.classList.add('reveal-ready');
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   return <>
     <a className="skip-link" href="#inhalt">Zum Inhalt</a>
     <Header/>
     <main id="inhalt" tabIndex={-1}>
+      <FlyIntro/>
       <section className="hero" id="start"><div className="shell hero-grid">
         <div className="hero-copy">
           <p className="eyebrow region"><MapPin aria-hidden="true" size={16}/> Hamburg &amp; Schleswig-Holstein</p>
@@ -77,29 +88,29 @@ function App() {
       </div></section>
       <div className="service-strip"><div className="shell"><span><Truck aria-hidden="true"/>Aufstellung vor Ort</span><span><PackageCheck aria-hidden="true"/>Regelmäßige Befüllung</span><span><Wrench aria-hidden="true"/>Technische Betreuung</span></div></div>
       <section className="section" id="loesungen"><div className="shell">
-        <div className="section-head"><div><p className="eyebrow">Automatenlösungen</p><h2>Was darf’s sein?</h2></div><p>Für Büro, Werkhalle oder Vereinsheim. Stellen Sie die Versorgung zusammen, die zu Ihrem Standort passt.</p></div>
-        <div className="catalog">{products.map(product => <a href={product.path} className="catalog-item" key={product.name}>
+        <div className="section-head" data-reveal><div><p className="eyebrow">Automatenlösungen</p><h2>Was darf’s sein?</h2></div><p>Für Büro, Werkhalle oder Vereinsheim. Stellen Sie die Versorgung zusammen, die zu Ihrem Standort passt.</p></div>
+        <div className="catalog">{products.map((product, i) => <a href={product.path} className="catalog-item" key={product.name} data-reveal style={{ '--i': i } as CSSProperties}>
           <div className="catalog-art"><img loading="lazy" src={'/media/' + product.image + '.webp'} width="320" height="260" alt=""/></div>
           <div className="catalog-title"><h3>{product.name}</h3><ArrowUpRight aria-hidden="true"/></div><p>{product.text}</p>
         </a>)}</div>
       </div></section>
       <section className="meal-feature"><div className="shell meal-grid">
-        <figure className="meal-photo"><img src="/media/gerichte/084211.webp" loading="lazy" width="700" height="540" alt="Oma Lores Rindscurrywurst mit Kartoffelecken"/><figcaption>Rindscurrywurst mit Kartoffelecken · Oma Lore</figcaption></figure>
-        <div className="meal-copy"><p className="eyebrow">Betriebsverpflegung mit Oma Lore</p><h2>Mittagspause.<br/>Auch nachts.</h2><p>Wenn die Kantine schließt, läuft die Schicht oft weiter. Ein Essensautomat bietet gekühlte Gerichte, die Ihre Mitarbeitenden vor Ort erwärmen können.</p><a className="button light-button" href="/betriebsverpflegung/#oma-lore-speisekarte">Die 17 Gerichte ansehen <ArrowRight aria-hidden="true"/></a><a className="text-link" href="/betriebsverpflegung/">Verpflegung für Ihren Betrieb <ArrowUpRight aria-hidden="true"/></a></div>
+        <figure className="meal-photo" data-reveal><img src="/media/gerichte/084211.webp" loading="lazy" width="700" height="540" alt="Oma Lores Rindscurrywurst mit Kartoffelecken"/><figcaption>Rindscurrywurst mit Kartoffelecken · Oma Lore</figcaption></figure>
+        <div className="meal-copy" data-reveal style={{ '--i': 1 } as CSSProperties}><p className="eyebrow">Betriebsverpflegung mit Oma Lore</p><h2>Mittagspause.<br/>Auch nachts.</h2><p>Wenn die Kantine schließt, läuft die Schicht oft weiter. Ein Essensautomat bietet gekühlte Gerichte, die Ihre Mitarbeitenden vor Ort erwärmen können.</p><a className="button light-button" href="/betriebsverpflegung/#oma-lore-speisekarte">Die 17 Gerichte ansehen <ArrowRight aria-hidden="true"/></a><a className="text-link" href="/betriebsverpflegung/">Verpflegung für Ihren Betrieb <ArrowUpRight aria-hidden="true"/></a></div>
       </div></section>
       <section className="section" id="service"><div className="shell split">
         <div><p className="eyebrow">Regionaler Full-Service</p><h2>Wer füllt auf?<br/>Wir machen das.</h2><p className="intro">Ein Ansprechpartner für die Versorgung in <a href="/standorte/hamburg/">Hamburg</a> und <a href="/standorte/schleswig-holstein/">Schleswig-Holstein</a>.</p><a className="text-link" href="/full-service/">Full-Service im Detail <ArrowRight aria-hidden="true"/></a></div>
-        <div className="service-list">{service.map(([title, text], i) => { const Icon = [Coffee,Truck,CreditCard][i]; return <article key={title}><Icon aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div></article>; })}</div>
+        <div className="service-list">{service.map(([title, text], i) => { const Icon = [Coffee,Truck,CreditCard][i]; return <article key={title} data-reveal style={{ '--i': i } as CSSProperties}><Icon aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div></article>; })}</div>
       </div></section>
       <section className="projects" id="projekte"><div className="shell project-row"><div><p className="eyebrow">Sonderprojekte · Deutschlandweit</p><h2>Eine andere Idee für Ihren Automaten?</h2><p>Für besondere Produkte, Ausgabefächer oder mehrere Standorte entwickeln wir nach Absprache individuelle Lösungen.</p></div><a className="button" href="#anfrage">Projekt besprechen <ArrowUpRight aria-hidden="true"/></a></div></section>
       <section className="section" id="referenzen"><div className="shell">
-        <div className="section-head"><div><p className="eyebrow">Referenzen</p><h2>Vor Ort aufgestellt.</h2></div><p>Vom einzelnen Automatenpaar bis zur ganzen Reihe. Aufnahmen aus dem Standortarchiv von dein-snackautomat.de.</p></div>
-        <div className="gallery">{photos.slice(0,3).map(([src,alt]) => <img key={src} src={'/media/' + src + '.webp'} alt={alt} loading="lazy" width="640" height="480"/>)}</div>
+        <div className="section-head" data-reveal><div><p className="eyebrow">Referenzen</p><h2>Vor Ort aufgestellt.</h2></div><p>Vom einzelnen Automatenpaar bis zur ganzen Reihe. Aufnahmen aus dem Standortarchiv von dein-snackautomat.de.</p></div>
+        <div className="gallery" data-reveal>{photos.slice(0,3).map(([src,alt]) => <img key={src} src={'/media/' + src + '.webp'} alt={alt} loading="lazy" width="640" height="480"/>)}</div>
         <details className="more-photos"><summary>Weitere Standortfotos</summary><div className="gallery">{photos.slice(3).map(([src,alt]) => <img key={src} src={'/media/' + src + '.webp'} alt={alt} loading="lazy" width="640" height="480"/>)}</div></details>
       </div></section>
       <section className="section process" id="ablauf"><div className="shell">
         <p className="eyebrow">Von der Anfrage zur Aufstellung</p><h2>So kommt Ihr Automat zu Ihnen.</h2>
-        <ol className="steps">{[['Standort nennen', 'Ort, Nutzerzahl und Wünsche im Formular eintragen.'],['Konzept besprechen', 'Wir prüfen den Standort und schlagen Geräte und Sortiment vor.'],['Aufstellung planen', 'Wir stimmen Termin, Stellfläche und Einrichtung mit Ihnen ab.'],['Service starten', 'Im regionalen Full-Service übernehmen wir die vereinbarte Betreuung.']].map(([title,text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <ol className="steps">{[['Standort nennen', 'Ort, Nutzerzahl und Wünsche im Formular eintragen.'],['Konzept besprechen', 'Wir prüfen den Standort und schlagen Geräte und Sortiment vor.'],['Aufstellung planen', 'Wir stimmen Termin, Stellfläche und Einrichtung mit Ihnen ab.'],['Service starten', 'Im regionalen Full-Service übernehmen wir die vereinbarte Betreuung.']].map(([title,text], i) => <li key={title} data-reveal style={{ '--i': i } as CSSProperties}><h3>{title}</h3><p>{text}</p></li>)}</ol>
         <a className="text-link" href="/automaten-aufstellen/">Mehr zur Aufstellung <ArrowRight aria-hidden="true"/></a>
       </div></section>
       <Inquiry/>

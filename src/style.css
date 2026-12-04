@@ -140,3 +140,39 @@ footer a:not(.brand) { display: block; color: inherit; text-decoration: none; pa
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { align-items: start; flex-direction: column; }
 }
+/* Flug-Intro: Gang aus Automaten */
+.fly { position: relative; height: 260vh; background: #0b2422; }
+.fly-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 800px; perspective-origin: 50% 46%;
+  background: radial-gradient(60% 55% at 50% 46%, #1d5a52 0%, #0f322e 45%, #081a18 100%); color: white; }
+.fly-world { position: absolute; inset: 0; transform-style: preserve-3d; }
+.fly-machine { position: absolute; left: 50%; top: 52%; height: min(62svh, 118vw); aspect-ratio: 1 / 2; will-change: transform, opacity; opacity: 0; }
+.fly-machine svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+.fly-final { top: 46%; }
+.fly-final svg { filter: drop-shadow(0 0 60px rgba(154,225,197,.35)); }
+.fly-floor, .fly-ceiling { position: absolute; left: -60%; right: -60%; height: 62%; pointer-events: none; }
+.fly-floor { bottom: -12%; transform: rotateX(80deg); transform-origin: 50% 100%;
+  background-image: linear-gradient(rgba(154,225,197,.28) 2px, transparent 2px), linear-gradient(90deg, rgba(154,225,197,.2) 2px, transparent 2px);
+  background-size: 160px 160px; -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 80%); mask-image: linear-gradient(to top, #000 15%, transparent 80%); }
+.fly-ceiling { top: -12%; transform: rotateX(-80deg); transform-origin: 50% 0;
+  background-image: linear-gradient(transparent 0 380px, rgba(249,248,242,.55) 380px 420px, transparent 420px), linear-gradient(90deg, transparent 0 44%, rgba(0,0,0,.35) 44% 56%, transparent 56%);
+  background-size: 100% 480px, 100% 100%; -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 75%); mask-image: linear-gradient(to bottom, #000 10%, transparent 75%); opacity: .55; }
+.fly-title { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 20px; text-align: center; pointer-events: none; will-change: transform, opacity; }
+.fly-title-2 { opacity: 0; }
+.fly-kicker { margin: 0 0 1rem; color: var(--mint); font: 750 .78rem/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.fly-headline { margin: 0 0 1rem; font: 700 clamp(3rem, 9vw, 7.5rem)/.92 var(--display); letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 6px 40px rgba(0,0,0,.55); }
+.fly-headline em { font-style: normal; color: var(--mint); }
+.fly-sub { margin: 0; color: #d6ebe3; font-size: clamp(1rem, 1.6vw, 1.2rem); text-shadow: 0 2px 16px rgba(0,0,0,.6); }
+.fly-veil { position: absolute; inset: 0; background: linear-gradient(transparent 40%, #081a18); opacity: 0; pointer-events: none; }
+.fly-skip { position: absolute; top: 1rem; right: 1rem; min-height: 44px; display: inline-flex; align-items: center; padding: .55rem 1rem; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; background: rgba(8,26,24,.55); color: white; font-weight: 650; font-size: .9rem; text-decoration: none; backdrop-filter: blur(6px); }
+.fly-skip:hover { background: rgba(8,26,24,.85); }
+.fly-hint { position: absolute; left: 50%; bottom: 1.6rem; transform: translateX(-50%); display: grid; justify-items: center; gap: .4rem; color: #d6ebe3; font-size: .82rem; }
+.fly-hint i { position: relative; width: 22px; height: 36px; border: 2px solid currentColor; border-radius: 12px; }
+.fly-hint i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) { .fly-hint i::after { animation: fly-wheel 1.6s infinite; } @keyframes fly-wheel { 60% { transform: translateY(11px); opacity: 0; } } }
+@media (prefers-reduced-motion: reduce) { .fly { display: none; } }
+@media (max-width: 760px) { .fly { height: 220vh; } .fly-desktop { display: none; } .fly-machine { height: min(46svh, 92vw); } .fly-final { height: min(56svh, 104vw); } }
+/* Sanftes Einblenden beim Scrollen (nur mit JS und ohne Bewegungsreduktion) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease-out, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+  .reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+}
