@@ -145,10 +145,10 @@ footer a:not(.brand) { display: block; color: inherit; text-decoration: none; pa
 .fly-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 800px; perspective-origin: 50% 46%;
   background: radial-gradient(60% 55% at 50% 46%, #1d5a52 0%, #0f322e 45%, #081a18 100%); color: white; }
 .fly-world { position: absolute; inset: 0; transform-style: preserve-3d; }
-.fly-machine { position: absolute; left: 50%; top: 52%; height: min(62svh, 118vw); aspect-ratio: 1 / 2; will-change: transform, opacity; opacity: 0; }
-.fly-machine svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+.fly-machine { position: absolute; left: 50%; top: 52%; height: min(62svh, 118vw); will-change: transform, opacity; opacity: 0; }
+.fly-machine img { display: block; width: auto; height: 100%; user-select: none; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
 .fly-final { top: 46%; }
-.fly-final svg { filter: drop-shadow(0 0 60px rgba(154,225,197,.35)); }
+.fly-final img { filter: drop-shadow(0 0 60px rgba(154,225,197,.35)); }
 .fly-floor, .fly-ceiling { position: absolute; left: -60%; right: -60%; height: 62%; pointer-events: none; }
 .fly-floor { bottom: -12%; transform: rotateX(80deg); transform-origin: 50% 100%;
   background-image: linear-gradient(rgba(154,225,197,.28) 2px, transparent 2px), linear-gradient(90deg, rgba(154,225,197,.2) 2px, transparent 2px);
