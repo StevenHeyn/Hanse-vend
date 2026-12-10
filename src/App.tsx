@@ -29,7 +29,7 @@ const photos = [
   ['pausenraum', 'Automatenreihe im gefliesten Aufenthaltsraum'],
   ['getraenkestation', 'Snack- und Getränkeautomaten neben einer Pflanze'],
 ];
-const nav = [['Automaten', '#loesungen'], ['Betriebsverpflegung', '/betriebsverpflegung/'], ['Full-Service', '#service'], ['Referenzen', '#referenzen']];
+const nav = [['Automaten', '#loesungen'], ['Betriebsverpflegung', '/betriebsverpflegung/'], ['Full-Service', '#service'], ['Referenzen', '#referenzen'], ['Shop', '/shop/']];
 
 function Brand() {
   return <a className="brand" href="/#start" aria-label="Hanse Vend – Startseite"><img src="/favicon.svg" width="36" height="36" alt=""/><span>HANSE<span>VEND</span></span></a>;
