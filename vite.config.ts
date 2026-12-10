@@ -22,4 +22,25 @@ function staticPageIndexes(): Plugin {
   };
 }
 
-export default defineConfig({ plugins: [staticPageIndexes(), react()] });
+function previewShop(): Plugin {
+  return {
+    name: 'shop-preview',
+    async configureServer(server) {
+      const { createPreviewShop } = await import('./server/preview.mjs');
+      const handler = await createPreviewShop();
+      server.middlewares.use((request, response, next) => {
+        if (request.url?.split('?')[0] === '/api/shop') void handler(request, response);
+        else next();
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [previewShop(), staticPageIndexes(), react()],
+  build: {
+    rollupOptions: {
+      input: { home: resolve('index.html'), shop: resolve('shop/index.html') },
+    },
+  },
+});
