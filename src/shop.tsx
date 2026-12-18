@@ -41,6 +41,11 @@ async function request<T>(action: string, data?: object): Promise<T> {
   return result;
 }
 
+function inquiryLink(article?: string) {
+  const subject = article ? 'Preisanfrage – ' + article : 'Anfrage zum Hanse Vend Shop';
+  return 'mailto:info@hanse-vend.de?subject=' + encodeURIComponent(subject);
+}
+
 function readCart(): Cart {
   try {
     const saved = JSON.parse(sessionStorage.getItem('hanse-cart') ?? '{}') as Cart;
@@ -200,8 +205,11 @@ function Shop() {
         <a className="shop-back" href="/"><ArrowLeft size={16}/> Zur Hauptseite</a>
         <nav className="shop-nav" aria-label="Shop-Navigation">
           <a href="/shop/" aria-current={view === 'catalog' ? 'page' : undefined}>Shop</a>
-          <a href="#konto" aria-current={view === 'account' ? 'page' : undefined}><UserRound size={18}/><span>{profile ? 'Mein Konto' : 'Anmelden'}</span></a>
-          <a className="shop-bag" href="#warenkorb" aria-current={view === 'cart' ? 'page' : undefined} aria-label={`Warenkorb, ${cartCount} Artikel`}><ShoppingBag size={18}/><span>{cartCount}</span></a>
+          {catalog?.available && <>
+            <a href="#konto" aria-current={view === 'account' ? 'page' : undefined}><UserRound size={18}/><span>{profile ? 'Mein Konto' : 'Anmelden'}</span></a>
+            <a className="shop-bag" href="#warenkorb" aria-current={view === 'cart' ? 'page' : undefined} aria-label={`Warenkorb, ${cartCount} Artikel`}><ShoppingBag size={18}/><span>{cartCount}</span></a>
+          </>}
+          {catalog && !catalog.available && <a href={inquiryLink()}>Kontakt</a>}
         </nav>
       </div>
     </header>
@@ -219,6 +227,9 @@ function Shop() {
 
       <div className="shop-shell shop-main">
         {catalog?.preview && <p className="shop-preview">Testvorschau · Bitte nur Beispieldaten verwenden · Keine echten Zahlungen</p>}
+        {catalog && !catalog.checkout && !catalog.preview && <p className="shop-notice">
+          Online-Zahlungen sind derzeit deaktiviert. Für Preise und Bestellanfragen schreib uns an <a href={inquiryLink()}>info@hanse-vend.de</a>.
+        </p>}
         {problem && <p className="shop-alert" role="alert">{problem}</p>}
         {notice && <p className="shop-notice" role="status">{notice}</p>}
         {newsletterToken && <section className="shop-card shop-newsletter-confirm">
@@ -237,7 +248,7 @@ function Shop() {
         {view === 'catalog' && <section id="sortiment" aria-labelledby="stock-heading">
           <div className="shop-section-heading">
             <h2 id="stock-heading">Sortiment</h2>
-            {!profile && <a className="shop-price-link" href="#konto"><LockKeyhole size={15}/> Anmelden für Preise <ArrowUpRight size={15}/></a>}
+            {catalog?.available && !profile && <a className="shop-price-link" href="#konto"><LockKeyhole size={15}/> Anmelden für Preise <ArrowUpRight size={15}/></a>}
             {profile && <p>Nettopreise zzgl. MwSt. und Versand</p>}
           </div>
           <div className="shop-categories" aria-label="Produktkategorien">
@@ -262,7 +273,9 @@ function Shop() {
                   {product.ean && <small>EAN Gebinde {product.ean}</small>}
                   <div className="shop-product-action">
                     {product.cents === undefined
-                      ? <a href="#konto"><LockKeyhole size={15}/> Preis nach Anmeldung</a>
+                      ? (catalog?.available
+                        ? <a href="#konto"><LockKeyhole size={15}/> Preis nach Anmeldung</a>
+                        : <a href={inquiryLink(product.name)} aria-label={'Preis anfragen für ' + product.name}>Preis anfragen <ArrowUpRight size={15}/></a>)
                       : <><strong>{euros(product.cents)} <small>netto</small></strong><button className="shop-add" disabled={(cart[product.id] ?? 0) >= 99}
                         aria-label={`${product.name} in den Warenkorb legen`} onClick={() => {
                           updateQuantity(product.id, (cart[product.id] ?? 0) + 1);
@@ -296,7 +309,7 @@ function Shop() {
               <button className="shop-text-button" onClick={() => { setSignUp(!signUp); setProblem(''); setNotice(''); }}>
                 {signUp ? 'Ich habe bereits ein Konto' : 'Kundenkonto erstellen'}
               </button>
-            </> : <p>Der Kundenbereich ist derzeit nicht verfügbar.</p>}
+            </> : <p>Kundenkonten sind derzeit deaktiviert. <a href="/shop/#sortiment">Zum Sortiment</a></p>}
           </div>}
           {profile && <div className="shop-account-grid">
             <section className="shop-card">
