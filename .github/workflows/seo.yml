@@ -1,6 +1,7 @@
 name: SEO-Check nach Veröffentlichung
 on:
   deployment_status:
+  status:
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,8 +9,13 @@ jobs:
   check:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' &&
+      (github.event_name == 'status' && github.event.context == 'Vercel' &&
+       github.event.state == 'success' && github.event.sha == github.sha) ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' &&
        github.event.deployment.environment == 'Production')
+    concurrency:
+      group: seo-production-${{ github.sha }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
