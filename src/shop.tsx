@@ -256,12 +256,15 @@ function Shop() {
               <Icon size={17} aria-hidden="true"/>{title}
             </button>)}
           </div>
-          {!catalog && !problem && <p role="status">Das Sortiment wird geladen …</p>}
+          {!catalog && !problem && <>
+            <p role="status">Das Sortiment wird geladen …</p>
+            <div className="shop-products" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map(slot => <div className="shop-product shop-skeleton" key={slot}><div/><i/><i/><i/></div>)}</div>
+          </>}
           {catalog && !visible.length && <div className="shop-card shop-empty">
             <Package size={32}/><h3>Hier sind noch keine Artikel verfügbar.</h3>
             <button className="shop-button shop-button-outline" onClick={() => setCategory('Alle Produkte')}>Alle Produkte ansehen</button>
           </div>}
-          <div className="shop-products">
+          <div className="shop-products shop-products-ready">
             {visible.map(product => {
               const Icon = itemIcons[product.icon as keyof typeof itemIcons] ?? Package;
               return <article className="shop-product" key={product.id}>

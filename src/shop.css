@@ -111,3 +111,14 @@ body { min-width: 300px; }
   .shop-categories button { font-size: .8rem; padding: 7px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.shop-skeleton { min-height: 285px; gap: 12px; padding-bottom: 19px; }
+.shop-skeleton div, .shop-skeleton i { background: linear-gradient(100deg, #e4ebe2 30%, #f3f6f0 50%, #e4ebe2 70%) 0 0 / 250% 100%; }
+.shop-skeleton div { height: 121px; }
+.shop-skeleton i { height: 14px; margin-inline: 19px; border-radius: 4px; }
+.shop-skeleton i:last-child { width: 45%; }
+@media (prefers-reduced-motion: no-preference) {
+  .shop-skeleton div, .shop-skeleton i { animation: shop-skeleton 1.2s linear infinite; }
+  .shop-products-ready .shop-product { animation: shop-ready .35s ease-out; }
+  @keyframes shop-skeleton { from { background-position: 120% 0; } to { background-position: -60% 0; } }
+  @keyframes shop-ready { from { opacity: 0; } }
+}
