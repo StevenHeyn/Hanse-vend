@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/prepare-media.mjs && tsc -b && vite build",
-    "preview": "vite preview"
+    "build": "node scripts/prepare-media.mjs && tsc -b && vite build && node scripts/check-seo.mjs",
+    "preview": "vite preview",
+    "check:live": "node scripts/check-seo.mjs --live"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
