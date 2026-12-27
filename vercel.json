@@ -13,5 +13,53 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "https://hanse-vend.de/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(automaten-aufstellen|full-service|snackautomaten|getraenkeautomaten|kaffeeautomaten|betriebsverpflegung|shop)",
+      "destination": "https://hanse-vend.de/:page/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(automaten-aufstellen|full-service|snackautomaten|getraenkeautomaten|kaffeeautomaten|betriebsverpflegung|shop)/index.html",
+      "destination": "https://hanse-vend.de/:page/",
+      "permanent": true
+    },
+    {
+      "source": "/standorte/:region(hamburg|schleswig-holstein)",
+      "destination": "https://hanse-vend.de/standorte/:region/",
+      "permanent": true
+    },
+    {
+      "source": "/standorte/:region(hamburg|schleswig-holstein)/index.html",
+      "destination": "https://hanse-vend.de/standorte/:region/",
+      "permanent": true
+    },
+    {
+      "source": "/impressum",
+      "destination": "https://hanse-vend.de/impressum.html",
+      "permanent": true
+    },
+    {
+      "source": "/datenschutz",
+      "destination": "https://hanse-vend.de/datenschutz.html",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hanse-vend.de"
+        }
+      ],
+      "destination": "https://hanse-vend.de/:path",
+      "permanent": true
+    }
   ]
 }
